@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">轻帧</string>
+    <string name="notification_channel">批量压缩进度</string>
+    <string name="subtitle">本地视频压缩</string>
+    <string name="pick">选择文件夹</string>
+    <string name="settings">压缩设置</string>
+    <string name="subfolders">包含子文件夹</string>
+    <string name="all">全选</string>
+    <string name="invert">反选</string>
+    <string name="result">处理记录</string>
+    <string name="clear">清除记录</string>
+    <string name="again">重新扫描</string>
+    <string name="start">开始压缩</string>
+    <string name="stop">停止</string>
+    <string name="pause">暂停</string>
+    <string name="resume">继续压缩</string>
+    <string name="retry">重试未完成项</string>
+    <string name="mode">压缩方式</string>
+    <string name="edge">分辨率上限 · 按短边等比缩放</string>
+    <string name="fps">帧率上限</string>
+    <string name="codec">视频编码 · 硬件优先</string>
+    <string name="workers">并行转码</string>
+    <string name="settings_hint">设备资源不足时自动降低并行数。多路处理需要更多临时空间，可能增加发热。</string>
+    <string name="value">设置数值</string>
+    <string name="privacy_note">保留原片，较小的 MP4 副本保存到所选目录的 Compressed 文件夹。</string>
+    <string name="welcome">选一个本地文件夹，查看每条视频压缩后大约有多大。</string>
+</resources>

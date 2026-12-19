@@ -1,0 +1,9 @@
+<resources>
+    <color name="accent">#006C59</color>
+    <color name="surface">#F4F7F6</color>
+    <color name="panel">#FFFFFF</color>
+    <color name="ink">#172D28</color>
+    <color name="muted">#536963</color>
+    <color name="danger">#A33827</color>
+    <color name="border">#DCE6E2</color>
+</resources>

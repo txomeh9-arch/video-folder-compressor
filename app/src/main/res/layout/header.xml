@@ -1,0 +1,35 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingTop="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <ImageView android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@drawable/ic_launcher" android:contentDescription="@null"/>
+        <TextView style="@style/Body" android:layout_width="wrap_content" android:textSize="25sp"
+            android:layout_marginStart="10dp" android:textStyle="bold" android:text="@string/app_name"/>
+        <TextView style="@style/Body.Hint" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_marginStart="10dp" android:text="@string/subtitle"/>
+        <Button android:id="@+id/pick" style="@style/Link" android:text="@string/pick"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:background="@drawable/panel_background"
+        android:padding="18dp" android:orientation="vertical">
+        <TextView android:id="@+id/directory" style="@style/Body.Hint" android:maxLines="2"
+            android:ellipsize="end" android:text="@string/welcome"/>
+        <TextView android:id="@+id/summary" style="@style/Body.Label" android:textSize="20sp"
+            android:textColor="@color/accent"/>
+        <TextView android:id="@+id/params" style="@style/Body" android:layout_marginTop="10dp"/>
+        <TextView style="@style/Body.Hint" android:text="@string/privacy_note"
+            android:layout_marginTop="10dp"/>
+        <CheckBox android:id="@+id/recursive" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/subfolders"/>
+        <TextView android:id="@+id/warning" style="@style/Body.Hint" android:textColor="@color/danger"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/count" style="@style/Body" android:layout_width="0dp"
+            android:layout_weight="1" android:textStyle="bold" android:paddingTop="12dp" android:paddingBottom="12dp"/>
+        <Button android:id="@+id/all" style="@style/Link" android:text="@string/all"/>
+        <Button android:id="@+id/invert" style="@style/Link" android:text="@string/invert"/>
+    </LinearLayout>
+</LinearLayout>

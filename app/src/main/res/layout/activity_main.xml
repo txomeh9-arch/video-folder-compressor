@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <ListView
+        android:id="@+id/list"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:clipToPadding="false"
+        android:divider="@android:color/transparent" android:dividerHeight="6dp"/>
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/panel" android:orientation="vertical" android:elevation="4dp"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="10dp">
+        <TextView android:id="@+id/status" style="@style/Body"
+            android:paddingTop="10dp" android:paddingBottom="8dp" android:maxLines="3"/>
+        <ProgressBar android:id="@+id/progress"
+            style="?android:attr/progressBarStyleHorizontal" android:max="100"
+            android:layout_width="match_parent" android:layout_height="10dp"
+            android:layout_marginBottom="8dp"/>
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <Button android:id="@+id/secondary" style="@style/Link" android:text="@string/settings"
+                android:layout_marginEnd="8dp"/>
+            <Button android:id="@+id/primary" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:minHeight="52dp" android:padding="10dp"
+                android:text="@string/pick" android:background="@drawable/primary"
+                android:textColor="@color/panel" android:textSize="16sp" android:textStyle="bold"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

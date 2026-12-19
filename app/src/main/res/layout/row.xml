@@ -1,0 +1,15 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/panel_background" android:padding="12dp"
+    android:gravity="center_vertical" android:orientation="horizontal">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/name" style="@style/Body" android:textStyle="bold"
+            android:maxLines="1" android:ellipsize="middle"/>
+        <TextView android:id="@+id/detail" style="@style/Body.Hint" android:layout_marginTop="3dp"/>
+        <TextView android:id="@+id/estimate" style="@style/Body.Hint" android:layout_marginTop="4dp"/>
+    </LinearLayout>
+    <CheckBox android:id="@+id/checked" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:clickable="false" android:focusable="false"
+        android:importantForAccessibility="no"/>
+</LinearLayout>
