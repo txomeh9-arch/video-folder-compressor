@@ -61,6 +61,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends ffmpeg
           mkdir -p app/src/androidTest/assets
           ffmpeg -loglevel error -f lavfi -i testsrc2=size=960x540:rate=60 -f lavfi -i sine=frequency=400 -t 4 -pix_fmt yuv420p -c:v libx264 -preset ultrafast -crf 12 -c:a aac app/src/androidTest/assets/sample.mp4
+      - name: Build instrumentation APKs before starting emulator
+        run: ./gradlew --no-daemon assembleDebug assembleDebugAndroidTest
       - name: Compress on Android 15 and check output
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:

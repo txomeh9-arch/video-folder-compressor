@@ -89,14 +89,20 @@ public final class BatchCompressionService extends Service {
         started = SystemClock.elapsedRealtime();
         initialMs = batch.summary().completeMs();
         try {
-            int type = Build.VERSION.SDK_INT >= 35 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
-                    : Build.VERSION.SDK_INT >= 29 ? ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC : 0;
-            ServiceCompat.startForeground(this, ID, notification(batch.summary()), type);
+            Notification progress = notification(batch.summary());
+            if (Build.VERSION.SDK_INT >= 35) {
+                // Core 1.17's ServiceCompat masks out the Android 15 mediaProcessing flag.
+                startForeground(ID, progress, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING);
+            } else if (Build.VERSION.SDK_INT >= 29) {
+                startForeground(ID, progress, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            } else {
+                startForeground(ID, progress);
+            }
             wake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,
                     "FolderSlim:compression");
             wake.acquire(6 * 60 * 60 * 1000L);
         } catch (RuntimeException e) {
-            finish("无法启动前台服务，请检查系统后台限制");
+            finish("无法启动前台服务，请检查系统后台限制 (" + e.getClass().getSimpleName() + ")");
             return START_NOT_STICKY;
         }
         writer.execute(() -> {
